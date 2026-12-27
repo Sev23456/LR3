@@ -1,0 +1,12 @@
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -I include main.cpp -o lr3.exe
+.\lr3.exe
+
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -I include tests.cpp -o lr3_tests.exe
+.\lr3_tests.exe
+
+# wxWidgets GUI (Windows PowerShell, MINGW64 compiler with UCRT target)
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -mcrtdll=ucrt -I include -isystem "C:/msys64/ucrt64/include/wx-3.2" -isystem "C:/msys64/ucrt64/lib/wx/include/msw-unicode-3.2" -D__WXMSW__ -DWXUSINGDLL gui_wx.cpp "-LC:/msys64/ucrt64/lib" "-lwx_mswu_core-3.2" "-lwx_baseu-3.2" -mwindows -pthread -o lr3_gui.exe
+
+# Launch GUI (wxWidgets DLLs are in UCRT64/bin)
+$env:Path = 'C:\msys64\ucrt64\bin;' + $env:Path
+.\lr3_gui.exe
